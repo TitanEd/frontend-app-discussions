@@ -13,14 +13,15 @@ import { MainHeader, Sidebar, SidebarProvider } from 'titaned-frontend-library';
 import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { useIntl } from '@edx/frontend-platform/i18n';
+import { logError } from '@edx/frontend-platform/logging';
 import { AppContext } from '@edx/frontend-platform/react';
 
 import CustomDiscussionsHome from './discussions/discussions-home/CustomDiscussionsHome';
 import customGetUserMenuItems from './utils/customGetUserMenuItems';
 import getLearnerDashboardUrl from './utils/getLearnerDashboardUrl';
+import HeaderExtras, { headerUser } from './customHeaderExtras';
 import { DiscussionsHome } from './discussions';
 import messages from './messages';
-import HeaderExtras, { headerUser } from './customHeaderExtras';
 import { useSiteFeatures, withSiteFeatures } from './useSiteFeatures';
 
 // Custom UI styles load after the stock Verawood styles (as in the previous
@@ -50,7 +51,7 @@ const fetchNavigationItems = async () => {
     }
     return response.data;
   } catch (error) {
-    console.warn('Failed to fetch navigation items, using defaults:', error);
+    logError(error);
     return DEFAULT_MENU_CONFIG;
   }
 };
@@ -134,7 +135,7 @@ const CustomLayout = () => {
         );
         if (response.data) { setUserMenuItemsFromAPI(response.data); }
       } catch (err) {
-        console.error('Failed to load user menu from API', err);
+        logError(err);
         setUserMenuItemsFromAPI({});
       }
     };

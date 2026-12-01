@@ -11,6 +11,7 @@
  * This file is the same in every TitanEd MFE fork: change one, copy to the others.
  */
 import { useEffect, useState } from 'react';
+
 import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 
