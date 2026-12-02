@@ -12,7 +12,7 @@ body,
 // (Learning embeds DiscussionsHome in .frame-container-in-context).
 html:not(:has(.frame-container-in-context)),
 body:not(:has(.frame-container-in-context)) {
-  overflow: hidden !important;
+  overflow: hidden;
 }
 
 html body {
@@ -27,17 +27,17 @@ body {
 #main,
 .pgn__modal,
 .pgn__form-control-floating-label-content {
-  font-size: inherit !important;
+  font-size: inherit;
 }
 
 .btn,
 .btn-md {
-  font-size: var(--pgn-typography-btn-font-size-base) !important;
+  font-size: var(--pgn-typography-btn-font-size-base);
 }
 
 .btn-sm,
 .btn-group-sm > .btn {
-  font-size: var(--pgn-typography-btn-font-size-sm) !important;
+  font-size: var(--pgn-typography-btn-font-size-sm);
 }
 
 .btn-lg,
@@ -47,7 +47,7 @@ body {
 
 .form-control,
 .pgn__form-label {
-  font-size: var(--pgn-typography-form-input-font-size-base) !important;
+  font-size: var(--pgn-typography-form-input-font-size-base);
 }
 
 .dropdown-menu {
@@ -71,8 +71,8 @@ body {
 
 .main-content {
   flex: 1;
-  padding-left: 0px;
-  padding-bottom: 0px;
+  padding-left: 0;
+  padding-bottom: 0;
   padding-top: 0;
   box-sizing: border-box;
   overflow-y: auto;
@@ -98,7 +98,7 @@ body {
   overflow-y: auto;
   flex-shrink: 0;
   overflow-x: hidden;
-  height: calc(100vh - 0px);
+  height: 100vh;
 
   @media (max-height: 690px) {
     height: calc(100vh - 5rem);
@@ -117,7 +117,7 @@ body {
 
 .sidebar-container::-webkit-scrollbar-thumb {
   background-color: var(--pgn-color-gray-300); /* color of the scrollbar thumb */
-  border-radius: 4px; /* roundness of the scrollbar thumb */
+  border-radius: var(--pgn-size-border-radius-sm); /* roundness of the scrollbar thumb */
 }
 
 .sidebar-container::-webkit-scrollbar-thumb:hover {
@@ -134,18 +134,18 @@ body {
 .tels-custom-discussions {
   .course-header.container-xl,
   main#main.container-xl {
-    max-width: var(--pgn-size-container-max-width-xl) !important;
+    max-width: var(--pgn-size-container-max-width-xl);
     width: 100%;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: calc(var(--pgn-spacing-grid-gutter-width) * 0.5) !important;
-    padding-right: calc(var(--pgn-spacing-grid-gutter-width) * 0.5) !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: calc(var(--pgn-spacing-grid-gutter-width) * 0.5);
+    padding-right: calc(var(--pgn-spacing-grid-gutter-width) * 0.5);
     box-sizing: border-box;
   }
 
   .course-header.container-xl {
-    padding-top: 1rem !important;
-    margin-bottom: 0.5rem !important;
+    padding-top: 1rem;
+    margin-bottom: 0.5rem;
   }
 
   .ca-breadcrumb-bg {
@@ -159,14 +159,45 @@ body {
   .ca-breadcrumb {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    min-width: 0;
+    max-width: 100%;
+    gap: 0;
     margin-bottom: 0.5rem;
   }
 
-  .ca-breadcrumb-icon {
+  .ca-breadcrumb-icon,
+  .ca-breadcrumb-link {
     display: inline-flex;
     align-items: center;
     cursor: pointer;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ca-breadcrumb-divider {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0 .5rem;
+    padding: 0;
+    text-align: center;
+  }
+
+  .ca-breadcrumb-current {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .ca-title {

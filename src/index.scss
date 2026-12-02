@@ -707,16 +707,16 @@ th, td {
   flex-direction: column !important; // beats the .flex-row utility
 
   > .flex-column.position-sticky {
-    width: 100% !important;
-    min-height: 0 !important;
-    height: auto !important;
-    box-shadow: none !important;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    box-shadow: none;
   }
 
   // Compact empty state so "Add a post" is visible in the tray.
   > .min-content-height {
-    min-height: 0 !important;
-    justify-content: flex-start !important;
+    min-height: 0 !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+    justify-content: flex-start !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
     padding: var(--pgn-spacing-spacer-4) var(--pgn-spacing-spacer-3);
 
     svg {
@@ -733,13 +733,13 @@ th, td {
   // border/focus ring was clipped by the bar).
   .header-action-bar .navbar {
     align-items: center;
-    padding-left: var(--pgn-spacing-spacer-3) !important;
-    padding-right: var(--pgn-spacing-spacer-2) !important;
+    padding-left: var(--pgn-spacing-spacer-3) !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
+    padding-right: var(--pgn-spacing-spacer-2) !important; // !important needed: overrides a Paragon/Bootstrap rule (checked 2026-12-01)
 
     .btn-plain {
       align-self: center;
       height: auto;
-      padding: var(--pgn-spacing-spacer-1) var(--pgn-spacing-spacer-3) !important;
+      padding: var(--pgn-spacing-spacer-1) var(--pgn-spacing-spacer-3) !important; // !important needed: beats the py-10px utility on the in-context "Add a post" button (checked 2026-12-01)
       line-height: var(--pgn-typography-line-height-base);
       border-radius: var(--pgn-size-btn-border-radius-base);
       white-space: nowrap;
